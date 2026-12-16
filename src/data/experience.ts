@@ -2,7 +2,7 @@
  * Single source of truth for education and work history.
  *
  * The CV page renders `education` and `roles` in full. The home page renders
- * `summary`, a shorter list that joins the two GE roles into one line.
+ * `summary`, a shorter list that joins the roles at each company into one line.
  */
 
 export interface Education {
@@ -23,7 +23,7 @@ export interface Role {
   logo: string;
   /** Optional lead-in paragraph shown above the CV bullets. */
   intro?: string;
-  /** Full bullets for the CV. */
+  /** Full bullets for the CV. Leave empty to show only the heading. */
   details: string[];
 }
 
@@ -46,16 +46,25 @@ export const education: Education[] = [
 
 export const roles: Role[] = [
   {
-    position: "Senior Software Engineer",
+    position: "Principal Machine Learning Engineer",
     company: "ThinkLabs AI Inc.",
-    startDate: "2024",
+    startDate: "2026",
     endDate: "Present",
     logo: "/thinklabs_ai_logo.png",
+    details: [],
+  },
+  {
+    position: "Senior Machine Learning Engineer",
+    company: "ThinkLabs AI Inc.",
+    startDate: "2024",
+    endDate: "2026",
+    logo: "/thinklabs_ai_logo.png",
     details: [
-      "Developed and optimized Graph Neural Network (GNN)-based AI models for Distribution System State Estimation (DSSE), improving accuracy and scalability.",
-      "Designed and implemented Temporal-Spatial Graph Neural Network (TSGNN)-based models for grid measurement anomaly detection, enhancing grid reliability and predictive capabilities.",
-      "Created advanced Heterogeneous Graph Neural Network (HGNN)-based AI models for time-series power flow analysis.",
-      "Built and enhanced scalable data generation, model training, and inference pipelines using Ray.io and Kubernetes (K8s) to streamline end-to-end workflows and ensure high-performance deployment.",
+      "Developed and optimized Graph Neural Network (GNN) models for Distribution System State Estimation (DSSE), significantly improving accuracy and scalability.",
+      "Designed and implemented Temporal-Spatial Graph Neural Networks (TSGNNs) for grid measurement anomaly detection, boosting grid reliability and enabling predictive insights.",
+      "Built advanced Heterogeneous Graph Neural Network (HGNN) models for time-series power flow analysis, capturing complex relationships in multi-type grid data.",
+      "Developed a Reinforcement Learning (RL) model for grid control optimization, including topology reconfiguration and violation mitigation; enhanced the training process to run 2× faster.",
+      "Architected and scaled end-to-end data pipelines for data generation, model training, and inference using Ray.io and Kubernetes (K8s), enabling efficient, high-performance model deployment.",
     ],
   },
   {
@@ -115,10 +124,10 @@ export interface SummaryItem {
 export const summary: SummaryItem[] = [
   {
     when: "2024 – now",
-    title: "Senior Software Engineer",
+    title: "Senior → Principal Machine Learning Engineer",
     org: "ThinkLabs AI",
     logo: "/thinklabs_ai_logo.png",
-    text: "GNN models for distribution system state estimation, anomaly detection and power flow. Training pipelines on Ray and Kubernetes.",
+    text: "GNN models for distribution system state estimation, anomaly detection and power flow, plus reinforcement learning for grid control. Training pipelines on Ray and Kubernetes.",
   },
   {
     when: "2019 – 2024",

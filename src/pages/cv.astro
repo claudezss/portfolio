@@ -22,9 +22,11 @@ import { skillGroups } from "../data/skills";
             <span class="when">{role.startDate} – {role.endDate}</span>
           </div>
           {role.intro && <p>{role.intro}</p>}
-          <ul>
-            {role.details.map((detail) => <li set:html={detail} />)}
-          </ul>
+          {role.details.length > 0 && (
+            <ul>
+              {role.details.map((detail) => <li set:html={detail} />)}
+            </ul>
+          )}
         </div>
       </div>
     ))}
